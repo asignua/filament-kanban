@@ -83,6 +83,8 @@ class UuidKeysTest extends TestCase
         $uuid = (string) Str::uuid();
 
         $this->assertSame(42, Keys::normalize('42'));
+        $this->assertSame('-5', Keys::normalize('-5'));
+        $this->assertNull(Keys::normalize(-3));
         $this->assertSame(42, Keys::normalize(42));
         $this->assertSame($uuid, Keys::normalize(' '.$uuid.' '));
         $this->assertSame('12345678901234567890', Keys::normalize('12345678901234567890'));

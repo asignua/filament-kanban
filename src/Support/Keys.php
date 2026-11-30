@@ -30,7 +30,7 @@ final class Keys
     public static function normalize(mixed $id): int|string|null
     {
         if (is_int($id)) {
-            return $id;
+            return $id >= 0 ? $id : null;
         }
 
         if (!is_string($id)) {
@@ -43,7 +43,8 @@ final class Keys
             return null;
         }
 
-        return self::integer($id, true) ?? $id;
+        // Only a canonical non-negative integer becomes an int; "-5", "000123" and UUIDs stay strings.
+        return self::integer($id, false) ?? $id;
     }
 
     /**
