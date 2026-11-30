@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Asignua\FilamentKanban\Concerns;
 
 use Asignua\FilamentKanban\Support\KanbanColumn;
+use Asignua\FilamentKanban\Support\Keys;
 use Asignua\FilamentKanban\Support\PositionWriter;
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Builder;
@@ -216,9 +217,16 @@ trait QueriesKanbanRecords
         return $query->orderBy($key);
     }
 
+    /**
+     * The card with this key, or null. The key usually comes from the browser: one that cannot be a key of the model
+     * (a string for an integer key) finds nothing instead of reaching the database.
+     */
     protected function findRecord(int|string $recordId): ?Model
     {
-        return $this->getEloquentQuery()->whereKey($recordId)->first();
+        $query = $this->getEloquentQuery();
+        $key = Keys::forModel($query->getModel(), $recordId);
+
+        return $key === null ? null : $query->whereKey($key)->first();
     }
 
     protected function recordTitle(Model $record): string

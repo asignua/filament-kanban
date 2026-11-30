@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Workbench\App\Models\User;
 
 return new class extends Migration
 {
@@ -14,7 +15,7 @@ return new class extends Migration
         Schema::dropIfExists('users');
 
         Schema::create('users', function (Blueprint $table): void {
-            $table->id();
+            User::usesUuidKeys() ? $table->uuid('id')->primary() : $table->id();
             $table->string('name');
             $table->string('email')->unique();
             $table->string('password');

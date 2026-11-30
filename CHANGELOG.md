@@ -2,6 +2,12 @@
 
 All notable changes to `asignua/filament-kanban` are documented here.
 
+## v1.4.0 - 2026-11-30
+
+- UUID / ULID keys: a card key from the browser that cannot belong to the board's model (a non-numeric string on an integer-keyed model) now finds no card instead of being sent to the integer column (PostgreSQL failed such a query). Numeric strings still find integer-keyed cards; UUID / ULID cards work as before.
+- New `Support\Keys` (`same()`, `normalize()`, `forModel()`) for comparing and validating record keys in your own hooks.
+- The test suite also runs with a UUID-keyed user model (`FILAMENT_KANBAN_TEST_USER_KEY=uuid`, an extra CI job). No migration, nothing to change in an existing install.
+
 ## v1.3.0 - 2026-11-10
 
 - Requires Filament ^5.11.2; no deprecated Filament API was in use, so no code changes.

@@ -6,5 +6,6 @@
 - Put UI filters in `modifyRecordsQuery(Builder)`, never in `getEloquentQuery()`: that one also finds the whole column when positions are saved, and a filter there makes hidden cards collide with visible ones. Only the visible cards are renumbered.
 - Moves: `canMove($record, $from, $to)` (default: policy `update`, or allowed without a policy), `validateMove(...)` returns a refusal message or null, `isRecordDraggable($record)` locks a card, `columnTransitionSchema($from, $to)` returns fields for a confirmation modal (submitted data is filled onto the record by `onTransitionConfirmed()`).
 - `onStatusChanged()`, `onSortChanged()` write without authorizing - keep them `protected`.
+- Record keys may be int, UUID or ULID and arrive from the browser as strings: hooks take `int|string`; compare with `Asignua\FilamentKanban\Support\Keys::same()` (as strings), never cast a key to int.
 - Cards: `recordBadges()`, `recordExtras()`, `recordClasses()`, `recordUrl()`; header: `columnHeaderExtras()`, `toolbarExtras()`. Details: docs/EXTENDING.md.
 - Run `php artisan filament:assets` after install (`filament-kanban:install` does it). Migrating from mokhosh/filament-kanban: swap the namespace; the README lists the differences.

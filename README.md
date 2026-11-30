@@ -161,6 +161,14 @@ class TasksKanban extends \Asignua\FilamentKanban\Pages\KanbanResourcePage
 The model and the base query (tenancy, soft-delete scopes) come from the resource. Any other page class can use the trait
 `Asignua\FilamentKanban\Concerns\InteractsWithKanban` instead.
 
+### UUID / ULID keys
+
+Cards with integer, UUID, ULID or any string primary key work the same, and so do users with `HasUuids` / `HasUlids`:
+the free plugin has no tables of its own and stores no user keys. Keys are `int|string` in every hook
+(`onStatusChanged()`, `findRecord()`, `editRecord()`...) and arrive from the browser as strings: compare them with
+`Support\Keys::same()` (or as strings), never with `===` against `getKey()` and never cast them to int. A key that cannot
+belong to the model (a non-numeric string on an integer-keyed board) finds no card instead of reaching the database.
+
 ### Order of cards
 
 With `$recordSortAttribute` set, the board sorts by that column and saves the order after every drop. **Only the visible
@@ -473,6 +481,7 @@ coding agent wires it up correctly.
 ```bash
 composer install
 vendor/bin/phpunit
+FILAMENT_KANBAN_TEST_USER_KEY=uuid vendor/bin/phpunit   # the same suite with a UUID-keyed user model
 vendor/bin/phpstan analyse --memory-limit=1G
 vendor/bin/pint --test
 ```
