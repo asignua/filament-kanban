@@ -2,7 +2,7 @@
 
 All notable changes to `asignua/filament-kanban` are documented here.
 
-## v1.4.0 - 2026-11-30
+## v1.4.0 - 2026-12-01
 
 - UUID / ULID keys: a card key from the browser that cannot belong to the board's model (a non-numeric string on an integer-keyed model) now finds no card instead of being sent to the integer column (PostgreSQL failed such a query). Numeric strings still find integer-keyed cards (also 19-digit ones up to PHP_INT_MAX); a string-keyed card's key is never cast to int, so "000123" and "42" find exactly that card (PostgreSQL would fail an int against a varchar / uuid column); UUID / ULID cards work as before.
 - New `Support\Keys` (`same()`, `normalize()`, `forModel()`) for comparing and validating record keys in your own hooks: `forModel()` gives a key that fits the model (an int only for an integer key), `normalize()` reads a stored key back (an int only for the canonical form of an integer: "42" and "0", not "000123").
