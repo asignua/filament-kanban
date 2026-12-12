@@ -1,0 +1,17 @@
+{
+    "shots": [],
+    "covers": [
+        {
+            "html": "../../scripts/art/cover.html",
+            "out": "cover.jpg",
+            "query": {
+                "eyebrow": "Plugin for Filament 5",
+                "title": "Kanban boards that keep their order",
+                "lead": "Drag-and-drop boards: enum or database columns, any Eloquent card, cards hidden by a search keep their places, and the board updates live when a colleague moves a card.",
+                "chips": "Policy-aware moves|Transition modals|Real-time updates|Light and dark",
+                "shot": "../../filament-kanban/art/board.jpg",
+                "crop": "0,0,1290,1120"
+            }
+        }
+    ]
+}
